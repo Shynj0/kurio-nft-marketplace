@@ -1,0 +1,11 @@
+{
+  "baseUrl": "http://localhost:4173",
+  "runs": 3,
+  "pages": [
+    { "name": "home", "path": "/" },
+    { "name": "nft-detail", "path": "/nft/nft-0042" }
+  ],
+  "profiles": ["mobile", "desktop"],
+  "targets": { "performance": 90, "accessibility": 95, "best-practices": 95, "seo": 90 },
+  "notes": "Build otimizado (vite build --mode mocks) servido por vite preview; cenario 'default' dos mocks; imagens, fontes e MSW habilitados (sem simplificacoes)."
+}

@@ -1,0 +1,74 @@
+@import '@fontsource/roboto-mono/latin-400.css';
+@import '@fontsource/roboto-mono/latin-500.css';
+@import '@fontsource/roboto-mono/latin-700.css';
+@import '@fontsource/roboto-mono/latin-ext-400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 18 36% 6%;
+    --foreground: 36 29% 94%;
+    --card: 13 33% 10%;
+    --card-foreground: 36 29% 94%;
+    --popover: 13 33% 10%;
+    --popover-foreground: 36 29% 94%;
+    --primary: 27 60% 56%;
+    --primary-foreground: 18 36% 6%;
+    --secondary: 24 33% 17%;
+    --secondary-foreground: 36 29% 94%;
+    --muted: 24 33% 17%;
+    --muted-foreground: 34 37% 70%;
+    --destructive: 8 100% 74%;
+    --destructive-foreground: 18 36% 6%;
+    --border: 24 33% 17%;
+    --input: 24 33% 17%;
+    --ring: 27 76% 63%;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink font-mono text-[15px] leading-[1.45] text-cream antialiased;
+    min-width: 320px;
+  }
+  img { @apply block max-w-full; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #e89b55; outline-offset: 2px; border-radius: 4px; }
+  ::placeholder { color: #a98c68; opacity: 1; }
+}
+
+@layer components {
+  /* Skeleton com shimmer; reduz movimento quando solicitado. */
+  .skeleton { position: relative; overflow: hidden; background: #2d1d17; border-radius: 12px; }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(232, 155, 85, 0.14), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after { animation: none; transform: none; background: none; }
+    * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* Faixa de preço: dois <input type=range> sobrepostos (acessíveis por teclado). */
+  .range-dual { position: relative; height: 20px; }
+  .range-dual input[type='range'] {
+    position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  .range-dual input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px; border-radius: 9999px;
+    background: #e89b55; border: 2px solid #241612; cursor: pointer;
+  }
+  .range-dual input[type='range']::-moz-range-thumb {
+    pointer-events: auto; width: 14px; height: 14px; border-radius: 9999px; background: #e89b55; border: 2px solid #241612; cursor: pointer;
+  }
+  .range-dual input[type='range']::-webkit-slider-runnable-track { background: transparent; height: 20px; }
+  .range-dual input[type='range']::-moz-range-track { background: transparent; }
+  .range-dual input[type='range']:focus-visible { outline: none; }
+  .range-dual input[type='range']:focus-visible::-webkit-slider-thumb { outline: 2px solid #f5f1eb; outline-offset: 2px; }
+
+  .container-kurio { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6 min-[1296px]:px-0; }
+}
